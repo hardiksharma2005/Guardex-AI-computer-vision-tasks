@@ -1,0 +1,17 @@
+{
+ "image": "data/images/rows_dark_apples.jpg",
+ "objects": [
+  {"cls": "apple",  "box": [0, 55, 130, 80],    "difficult": false},
+  {"cls": "apple",  "box": [0, 107, 125, 95],   "difficult": false},
+  {"cls": "apple",  "box": [0, 170, 105, 198],  "difficult": false},
+  {"cls": "apple",  "box": [130, 55, 167, 80],  "difficult": false},
+  {"cls": "apple",  "box": [125, 103, 177, 112],"difficult": false},
+  {"cls": "apple",  "box": [103, 153, 190, 215],"difficult": false},
+  {"cls": "orange", "box": [297, 68, 165, 72],  "difficult": false},
+  {"cls": "orange", "box": [300, 112, 183, 100],"difficult": false},
+  {"cls": "orange", "box": [297, 172, 190, 196],"difficult": false},
+  {"cls": "orange", "box": [462, 50, 150, 95],  "difficult": false},
+  {"cls": "orange", "box": [480, 100, 132, 100],"difficult": false},
+  {"cls": "orange", "box": [487, 168, 125, 192],"difficult": false}
+ ]
+}

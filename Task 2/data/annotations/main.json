@@ -1,0 +1,17 @@
+{
+ "image": "data/images/main.jpg",
+ "objects": [
+  {"cls": "apple",  "box": [205, 8, 115, 75],    "difficult": false},
+  {"cls": "apple",  "box": [122, 64, 143, 128],  "difficult": false},
+  {"cls": "apple",  "box": [362, 68, 141, 138],  "difficult": false},
+  {"cls": "apple",  "box": [108, 182, 149, 155], "difficult": false},
+  {"cls": "apple",  "box": [397, 196, 151, 140], "difficult": false},
+  {"cls": "apple",  "box": [228, 168, 47, 42],   "difficult": true},
+  {"cls": "apple",  "box": [393, 192, 32, 40],   "difficult": true},
+  {"cls": "orange", "box": [250, 40, 128, 138],  "difficult": false},
+  {"cls": "orange", "box": [462, 70, 81, 127],   "difficult": false},
+  {"cls": "orange", "box": [10, 160, 138, 152],  "difficult": false},
+  {"cls": "orange", "box": [253, 168, 149, 157], "difficult": false},
+  {"cls": "orange", "box": [512, 162, 145, 151], "difficult": false}
+ ]
+}

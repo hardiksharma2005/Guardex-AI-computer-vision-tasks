@@ -1,0 +1,17 @@
+{
+  "image": "data/images/main.jpg",
+  "exemplars": {
+    "apple": [
+      108,
+      190,
+      148,
+      148
+    ],
+    "orange": [
+      512,
+      162,
+      146,
+      150
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# Conveyor vision config. All tunables live here so the same code runs on any setup.
+# Pixel values refer to the RESIZED frame (video.resize_width), so calibrate at that size.
+
+video:
+  resize_width: 640        # process at <=640 px wide: enough detail, fast on CPU/edge
+
+roi: null                  # [x, y, w, h] belt region; null = whole frame
+
+calibration:
+  cm_per_px: 0.1           # set with tools/calibrate.py (click two marks of known distance)
+
+belt:
+  axis: x                  # direction of travel in the image: x (horizontal) or y (vertical)
+  direction: 1             # +1 = left->right / top->bottom, -1 = the opposite
+
+preprocess:
+  clahe: true              # local contrast normalisation -> robust to light changes
+
+detector:
+  backend: classical       # classical | yolo | mog2 (mog2 = naive baseline, expected to fail)
+  yolo_weights: weights/best.pt
+  conf: 0.35
+  imgsz: 320              # objects are ~40 px; 320 keeps accuracy, ~2x faster on CPU
+  classical:
+    color_thresh: 28       # Lab distance from belt colour that counts as "object"
+    min_area: 250          # px^2, smaller blobs are noise / tape marks
+    split_ratio: 0.65      # watershed marker threshold (fraction of blob's max distance)
+
+tracker:
+  iou_match: 0.2           # min IoU (after belt-motion prediction) to keep the same ID
+  max_dist_px: 40          # fallback centroid distance match
+  max_age: 15              # frames a track survives without a detection (occlusion)
+  min_hits: 3              # detections before a track is "confirmed" (kills flicker)
+
+counting:
+  line_pos: 0.5            # count line position as fraction of ROI along belt axis
+  hysteresis_px: 6         # dead band around the line: jitter here never flips a side
+
+speed:
+  window: 10               # frames used for the per-object velocity regression
+
+belt_speed:
+  max_corners: 200
+  mask_pad_px: 8           # ignore pixels this close to objects (objects may slip)
+  smooth_window: 9         # rolling median over frames
+  stop_thresh_cm_s: 0.5    # below this the belt is reported as STOPPED
+  min_points: 8            # fewer tracked points -> fall back to object motion

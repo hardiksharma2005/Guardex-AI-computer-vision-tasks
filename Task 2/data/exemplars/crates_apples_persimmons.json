@@ -1,0 +1,17 @@
+{
+  "image": "data/images/crates_apples_persimmons.jpg",
+  "exemplars": {
+    "apple": [
+      1360,
+      703,
+      456,
+      433
+    ],
+    "orange": [
+      1732,
+      2141,
+      487,
+      487
+    ]
+  }
+}

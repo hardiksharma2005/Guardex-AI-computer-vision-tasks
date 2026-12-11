@@ -1,0 +1,15 @@
+# Real footage: cookie line (data/real/gettyimages-2160490033-640_adpp.mp4), 768x432 @25fps -> 640x360.
+# RIGHT belt only: grey mesh belt, cookies in blue holders, moving right -> left fast (~11 px/frame).
+# The mesh is textured and moves, so belt speed comes from real surface flow (source: flow).
+# Scale is an ASSUMPTION (holder ~ 6 cm, ~45 px) -> cm/s values are uncalibrated.
+base: default.yaml
+roi: [335, 0, 305, 360]
+calibration:
+  cm_per_px: 0.13
+belt:
+  axis: x
+  direction: -1
+detector:
+  classical:
+    close_ksize: 15        # fill the notches the white rails cut into each blue holder. With 7 the notched blob looks like a "peanut" and watershed cuts ONE holder in two; 15 makes it convex, so watershed only splits holders that really touch (the diagonal pair). Measured: close 11 -> 31 false counts, 15 -> 5.
+

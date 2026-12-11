@@ -1,0 +1,17 @@
+{
+  "image": "data/images/rows_dark_apples.jpg",
+  "exemplars": {
+    "apple": [
+      103,
+      153,
+      190,
+      215
+    ],
+    "orange": [
+      297,
+      172,
+      190,
+      196
+    ]
+  }
+}

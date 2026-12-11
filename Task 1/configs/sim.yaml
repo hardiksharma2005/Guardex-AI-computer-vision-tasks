@@ -1,0 +1,10 @@
+# Config for the synthetic videos from tools/simulate_belt.py.
+# The simulator renders 0.1 cm per pixel and a belt band between y=60 and y=300,
+# with static machine sides above/below (which is why we need an ROI: static
+# pixels would pull the belt-speed median towards 0).
+base: default.yaml
+
+roi: [0, 60, 640, 240]
+
+calibration:
+  cm_per_px: 0.1

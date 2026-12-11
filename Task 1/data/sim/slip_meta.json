@@ -1,0 +1,14 @@
+{
+  "name": "slip",
+  "fps": 30,
+  "cm_per_px": 0.1,
+  "frames": 600,
+  "line_x": 320,
+  "roi": [
+    0,
+    60,
+    640,
+    240
+  ],
+  "gt_count": 13
+}

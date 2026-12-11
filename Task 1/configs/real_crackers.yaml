@@ -1,0 +1,18 @@
+# Real footage: biscuit line (data/real/gettyimages-496110243-640_adpp.mp4), 768x432 @30fps -> 640x360.
+# White belt carrying rows of ~15 TOUCHING crackers, moving right -> left (measured flow -1.7 px/frame).
+# ROI: the white belt only. Left of x=330 is static machinery; x>555 at the bottom is a dark
+# machine corner, so the ROI stops there (rows still enter it before reaching the count line).
+# Scale is an ASSUMPTION (cracker ~ 4 cm, ~17 px) -> cm/s values are uncalibrated; counts are not affected.
+base: default.yaml
+roi: [330, 0, 225, 350]
+calibration:
+  cm_per_px: 0.235
+belt:
+  axis: x
+  direction: -1
+belt_speed:
+  source: objects          # plain white belt: no texture to track (flow locked onto the static bracket)
+detector:
+  classical:
+    min_area: 120        # ~0.4 x one cracker (17x17 px = 289 px^2). Default 250 was sized for the sim objects.
+

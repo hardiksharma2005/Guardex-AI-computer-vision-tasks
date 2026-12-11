@@ -1,0 +1,5 @@
+# Installation preset for strongly colour-cast lighting (e.g. warm sunlight, sodium lamps).
+# Chosen ONCE at set-up, like the exemplars. Trade-off measured in outputs/eval/E_ablation.md.
+inherit: default.yaml
+preprocess:
+  white_balance: grayworld

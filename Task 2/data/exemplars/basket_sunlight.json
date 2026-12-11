@@ -1,0 +1,17 @@
+{
+  "image": "data/images/basket_sunlight.jpg",
+  "exemplars": {
+    "apple": [
+      633,
+      461,
+      773,
+      633
+    ],
+    "orange": [
+      122,
+      1341,
+      937,
+      925
+    ]
+  }
+}

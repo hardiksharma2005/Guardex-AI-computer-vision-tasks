@@ -1,0 +1,17 @@
+{
+  "image": "data/images/market_stall.jpg",
+  "exemplars": {
+    "apple": [
+      835,
+      2389,
+      515,
+      382
+    ],
+    "orange": [
+      1222,
+      1883,
+      528,
+      426
+    ]
+  }
+}

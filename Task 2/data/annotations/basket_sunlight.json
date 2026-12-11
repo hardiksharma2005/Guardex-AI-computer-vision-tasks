@@ -1,0 +1,14 @@
+{
+ "image": "data/images/basket_sunlight.jpg",
+ "objects": [
+  {"cls": "apple",  "box": [0, 656, 789, 719],     "difficult": false},
+  {"cls": "apple",  "box": [633, 461, 773, 633],   "difficult": false},
+  {"cls": "apple",  "box": [1575, 1875, 1017, 1078], "difficult": false},
+  {"cls": "apple",  "box": [1000, 1867, 406, 164], "difficult": true},
+  {"cls": "orange", "box": [1380, 591, 854, 870],  "difficult": false},
+  {"cls": "orange", "box": [758, 1027, 812, 848],  "difficult": false},
+  {"cls": "orange", "box": [122, 1341, 937, 925],  "difficult": false},
+  {"cls": "orange", "box": [1403, 1586, 886, 711], "difficult": false},
+  {"cls": "orange", "box": [700, 2000, 878, 844],  "difficult": false}
+ ]
+}

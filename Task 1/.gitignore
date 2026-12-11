@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+outputs/
+data/sim_train/
+data/yolo_sim/
+data/to_label/
+*.pt
+!weights/best.pt
+yolo11n.pt

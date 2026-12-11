@@ -1,0 +1,25 @@
+{
+  "_how": "Ground truth built WITHOUT the detector/tracker: tools/slitscan_gt.py stacks, per frame, the strip of belt that crosses the count line, so every object that crosses appears exactly once in one panorama image, which is then counted by eye. See README 'Real footage'.",
+  "crackers": {
+    "video": "data/real/gettyimages-496110243-640_adpp.mp4",
+    "config": "configs/real_crackers.yaml",
+    "count": 84,
+    "rows": {
+      "_note": "6 rows of 14 touching crackers each; frame windows in which each row crosses the line",
+      "frame_bins": [0, 50, 120, 190, 260, 335, 419],
+      "per_row": [14, 14, 14, 14, 14, 14]
+    }
+  },
+  "cookies_mesh": {
+    "video": "data/real/gettyimages-2160490033-640_adpp.mp4",
+    "config": "configs/real_cookies_mesh.yaml",
+    "count": 121,
+    "lattice": {
+      "_note": "Holders are fixtures on the belt in a repeating pattern. Period from the autocorrelation of the panorama's blue profile (523 px, stable in every 2000 px window); the 8 holder positions per period from the folded (averaged) period. Verified by overlaying all 121 predicted positions on the panorama: every holder has exactly one circle.",
+      "panorama_px_per_frame": 10.92,
+      "panorama_len_px": 7873,
+      "period_px": 523,
+      "phases_xy": [[26, 302], [86, 17], [155, 334], [229, 150], [295, 200], [352, 93], [417, 262], [481, 59]]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+﻿# Every tunable number lives here, with the reason it has that value.
+# All pixel sizes below are for the CANONICAL object size (target_radius): the image is rescaled so
+# the exemplar's radius becomes target_radius, so these values hold for any camera resolution.
+
+preprocess:
+  target_radius: 32      # work at the scale where the exemplar's radius is 32 px. Enough to see a fruit's
+                         # colour and outline; at 74 px (main.jpg native) the search cost ~5x more for nothing.
+  max_side: 800          # fallback when no exemplar scale is known: long side <= this (never upscale)
+  blur_ksize: 3          # light Gaussian blur: removes JPEG noise before colour lookup
+  white_balance: none    # none | grayworld. Same-image exemplars need none (both sides shift equally).
+
+exemplar:
+  inner: 0.35            # sample colour only inside a central ellipse (semi-axes = inner * box size)
+  h_bins: 30             # OpenCV hue is 0..179 -> 6 hue units per bin
+  s_bins: 32             # saturation 0..255 -> 8 units per bin
+  min_s: 40              # ignore near-grey pixels (specular highlights, white background): their hue is noise
+  min_v: 30              # ignore near-black pixels: hue is undefined in the dark
+  hist_sigma: 1.0        # Gaussian smoothing of the histogram, in bins: generalise from one sample to nearby colours
+
+search:
+  smooth_disc: 3         # disc filter on the back-projection: turns speckled per-pixel evidence into blobs
+  ratio_backproject: false  # Swain-Ballard ratio P(colour|object)/P(colour|scene): suppresses colours common everywhere
+  min_prob: 40           # a pixel needs at least this back-projection score (0..255) to count for any class
+  open_ksize: 3          # morphological opening: removes specks smaller than this
+  close_ksize: 5         # closing: fills holes left by highlights and stems
+  vote_ksize: 9          # class decision per pixel = argmax of class scores box-blurred over this window (~0.3 r)
+  min_area_frac: 0.08    # drop blobs smaller than this fraction of the exemplar area
+  peak_frac: 0.30        # watershed seed = local max of distance transform with dist > peak_frac * exemplar radius
+                         # 0.45 missed a partly hidden apple (visible part only ~0.4 r deep)
+  max_extent: 1.25       # size prior: a region is clipped to a disc of max_extent * exemplar radius
+                         # around its deepest point (same product, same camera -> same size)
+  peak_window: 1.5       # local-max window diameter = peak_window * exemplar radius. Two touching fruits
+                         # have centres ~2r apart, so up to ~2r is safe; 0.8 left two seeds in one apple.
+
+describe:
+  erode_ksize: 3         # describe colour/texture from the eroded region: edges mix in neighbours
+
+match:
+  w_color: 1.0           # colour is the discriminating cue (measured: right class 0.06-0.32, wrong 0.53-0.72)
+  w_texture: 0.0         # LBP measured useless at this resolution (7/10 right, margins ~0.02). Kept for ablation.
+  max_dist: 0.45         # absolute gate, in the gap between 0.32 (worst correct) and 0.53 (closest wrong)
+  ratio: 0.75            # best/second-best must be <= this (worst correct case measured: 0.53)
+  min_area_ratio: 0.08   # smaller than 8% of the exemplar: noise or a sliver too small to call
+  max_area_ratio: 2.0    # larger than 2x the exemplar: not one instance
+  min_solidity: 0.6      # a single object region is mostly convex
+  nms_iou: 0.5           # overlapping accepted boxes: keep the most confident
+  contain_thr: 0.7       # also drop a box >= 70% inside a more confident one (a fragment of the same object)

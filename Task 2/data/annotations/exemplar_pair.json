@@ -1,0 +1,7 @@
+﻿{
+ "image": "data/images/exemplar_pair.jpg",
+ "objects": [
+  {"cls": "apple",  "box": [70, 98, 555, 515],  "difficult": false},
+  {"cls": "orange", "box": [625, 90, 555, 515], "difficult": false}
+ ]
+}

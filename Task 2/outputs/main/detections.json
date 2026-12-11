@@ -1,0 +1,243 @@
+{
+  "image": "data/images/main.jpg",
+  "exemplars": "data/exemplars/main.json",
+  "timings": {
+    "prepare_ms": 1.422899999852234,
+    "search_ms": 11.305999999422056,
+    "decide_ms": 2.1841000007043476,
+    "total_ms": 14.912999999978638
+  },
+  "detections": [
+    {
+      "box": [
+        512,
+        168,
+        142,
+        145
+      ],
+      "cls": "orange",
+      "dist": 0.04594533328118782,
+      "conf": 0.931546753743794,
+      "search_cls": "orange",
+      "dists": {
+        "apple": 0.671,
+        "orange": 0.046
+      },
+      "shape": {
+        "area_ratio": 0.8233207633023047,
+        "circularity": 0.7336570028052587,
+        "solidity": 0.9155888356311815
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        11,
+        165,
+        126,
+        147
+      ],
+      "cls": "orange",
+      "dist": 0.08412969749669014,
+      "conf": 0.872364319438247,
+      "search_cls": "orange",
+      "dists": {
+        "apple": 0.659,
+        "orange": 0.084
+      },
+      "shape": {
+        "area_ratio": 0.7132896055301194,
+        "circularity": 0.6720419813761128,
+        "solidity": 0.8942824248295156
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        246,
+        170,
+        152,
+        152
+      ],
+      "cls": "orange",
+      "dist": 0.12266401758484449,
+      "conf": 0.8155079559661409,
+      "search_cls": "orange",
+      "dists": {
+        "apple": 0.665,
+        "orange": 0.123
+      },
+      "shape": {
+        "area_ratio": 1.0459846500318315,
+        "circularity": 0.8147934078573664,
+        "solidity": 0.9689537848117512
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        110,
+        186,
+        145,
+        152
+      ],
+      "cls": "apple",
+      "dist": 0.13889634190506164,
+      "conf": 0.798403355949517,
+      "search_cls": "apple",
+      "dists": {
+        "apple": 0.139,
+        "orange": 0.689
+      },
+      "shape": {
+        "area_ratio": 0.99394127057878,
+        "circularity": 0.7514559970844421,
+        "solidity": 0.9533392960783127
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        485,
+        76,
+        55,
+        115
+      ],
+      "cls": "orange",
+      "dist": 0.17963570889688898,
+      "conf": 0.7067882216957831,
+      "search_cls": "orange",
+      "dists": {
+        "apple": 0.613,
+        "orange": 0.18
+      },
+      "shape": {
+        "area_ratio": 0.18409941974956742,
+        "circularity": 0.41502892487205095,
+        "solidity": 0.6882151021873969
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        211,
+        21,
+        101,
+        62
+      ],
+      "cls": "apple",
+      "dist": 0.2164796529655972,
+      "conf": 0.6927143797600892,
+      "search_cls": "apple",
+      "dists": {
+        "apple": 0.216,
+        "orange": 0.704
+      },
+      "shape": {
+        "area_ratio": 0.16070919058302713,
+        "circularity": 0.3851241929838706,
+        "solidity": 0.6962962953585236
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        241,
+        46,
+        140,
+        145
+      ],
+      "cls": "orange",
+      "dist": 0.20698143001676747,
+      "conf": 0.6858964572031039,
+      "search_cls": "orange",
+      "dists": {
+        "apple": 0.659,
+        "orange": 0.207
+      },
+      "shape": {
+        "area_ratio": 0.7484873333292886,
+        "circularity": 0.46763813318969644,
+        "solidity": 0.7972290135950354
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        400,
+        198,
+        147,
+        138
+      ],
+      "cls": "apple",
+      "dist": 0.2504311256879911,
+      "conf": 0.6474122347465112,
+      "search_cls": "apple",
+      "dists": {
+        "apple": 0.25,
+        "orange": 0.71
+      },
+      "shape": {
+        "area_ratio": 0.9188711167571145,
+        "circularity": 0.7414867835892315,
+        "solidity": 0.9597402594286558
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        356,
+        83,
+        156,
+        156
+      ],
+      "cls": "apple",
+      "dist": 0.236189585370654,
+      "conf": 0.6314914209038927,
+      "search_cls": "apple",
+      "dists": {
+        "apple": 0.236,
+        "orange": 0.641
+      },
+      "shape": {
+        "area_ratio": 0.8332320799957529,
+        "circularity": 0.45574200644572654,
+        "solidity": 0.7704800227736476
+      },
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "box": [
+        126,
+        62,
+        154,
+        152
+      ],
+      "cls": "apple",
+      "dist": 0.2667618918907678,
+      "conf": 0.5122702442675884,
+      "search_cls": "apple",
+      "dists": {
+        "apple": 0.267,
+        "orange": 0.547
+      },
+      "shape": {
+        "area_ratio": 0.768264534866444,
+        "circularity": 0.33105552607256644,
+        "solidity": 0.7701776251884769
+      },
+      "accepted": true,
+      "reason": ""
+    }
+  ],
+  "rejected": []
+}
